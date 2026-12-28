@@ -22,12 +22,3 @@ If you have Python, `python build.py` does steps 3 to 5 for you, apart from clos
 ## Troubleshooting
 
 Turn on `debug_logging` in the mod's options to record touches and button taps in the game's log, `%USERPROFILE%\AppData\LocalLow\sokpop\Stacklands\Player.log`. Please include that file when you report a problem.
-
-## Publishing to the Steam Workshop
-
-1. Install the mod from source, with an optional `icon.png` (512x512 recommended) in the installed mod folder.
-2. In the game, open the mod's options and click **Upload Mod**. The first upload creates a `workshop.txt` in the installed mod folder. Copy it into this repo, because later updates need it.
-3. If the game warns about `config.json`, choose **Delete config.json & Upload** so players get the default settings.
-4. On the mod's Steam page, add a description and set the visibility to **Public**.
-
-See the [official publishing guide](https://modding.stacklands.co/en/latest/guides/publishing.html) for more.
