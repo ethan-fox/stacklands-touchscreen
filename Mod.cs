@@ -26,6 +26,8 @@ namespace StacklandsTouchscreen
 
             eventHandler = TouchMode.OnInputEvent;
             InputSystem.onEvent += eventHandler;
+
+            if (GameScreen.instance != null) MenuButton.AddTo(GameScreen.instance);
             Logger.Log("Ready!");
         }
 
