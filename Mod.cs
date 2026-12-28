@@ -16,7 +16,7 @@ namespace StacklandsTouchscreen
 
         public override void Ready()
         {
-            debugLogging = Config.GetEntry<bool>("debug_logging", true);
+            debugLogging = Config.GetEntry<bool>("debug_logging", false);
             TouchMode.Log = message =>
             {
                 if (debugLogging.Value) Logger.Log(message);

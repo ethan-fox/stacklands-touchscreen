@@ -8,7 +8,7 @@ import json
 
 # ----- CONFIGURE THESE -----
 SYNC_FOLDERS = ["Blueprints", "Boosterpacks", "Cards", "Icons", "Sounds"] # folders to be synced, such as Cards, Blueprints, Icons, etc.
-COPY_FILES = ["manifest.json", "localization.tsv"] # individual files to copy, such as manifest.json, localization.tsv, etc. (the mod dll is copied automatically)
+COPY_FILES = ["manifest.json", "localization.tsv", "icon.png", "workshop.txt"] # individual files to copy, skipped if missing; icon.png and workshop.txt are used by the Steam Workshop uploader (the mod dll is copied automatically)
 MODS_ROOT = Path(os.environ["userprofile"]) / Path("AppData/LocalLow/sokpop/Stacklands/Mods") # windows only, can be hardcoded with the below line instead
 # MODS_ROOT = Path("C:/Users/cyber/AppData/LocalLow/sokpop/Stacklands/Mods").resolve()
 
@@ -52,7 +52,7 @@ with open(found_csprojs[0], encoding="utf-8") as f:
     MOD_PATH = MODS_ROOT / MOD_ID
 
 # copy dll
-MOD_PATH.mkdir(exist_ok=True)
+MOD_PATH.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(MOD_DLL, MOD_PATH / f"{DLL_NAME}")
 
 # copy files
