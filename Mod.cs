@@ -64,6 +64,10 @@ namespace StacklandsTouchscreen
         private static EventSystem? tunedEventSystem;
         private static int originalDragThreshold;
 
+        internal static bool IsTouchScheme =>
+            InputController.instance != null &&
+            InputController.instance.PlayerInput.currentControlScheme == TouchScheme;
+
         internal static void OnInputEvent(InputEventPtr eventPtr, InputDevice device)
         {
             if (device is not Touchscreen) return;
@@ -143,8 +147,8 @@ namespace StacklandsTouchscreen
 
     /// <summary>
     /// Idea recipes, quest and Cardopedia text, info boxes and tooltips only appear on hover, which
-    /// the game only checks in mouse mode. The mouse position still follows the finger, so running
-    /// just these checks as if in mouse mode makes a tap show that text as well as click.
+    /// the game only checks in mouse mode. Running just these checks as if in mouse mode makes a
+    /// tap show that text as well as click.
     /// </summary>
     [HarmonyPatch]
     internal static class HoverWhileTouchingPatch
